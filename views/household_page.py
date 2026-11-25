@@ -256,7 +256,7 @@ def render_household_page(
     with tab_dem:
         age_options = ["전체 연령 (15세 이상)"] + [AGE_LABELS[a] for a in AGE_ORDER]
         sel_age_label = st.selectbox(
-            "수요 분석 연령대 선택 (대학생 20~24세 vs 사회초년생 25~29세 구분)",
+            "수요 분석 연령대 선택 (대학생 20-24세 vs 사회초년생 25-29세 구분)",
             age_options,
             index=0,
             key=f"dem_age_{household_type}",
