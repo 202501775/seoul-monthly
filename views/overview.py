@@ -167,7 +167,7 @@ def render_overview(selected_years: list[int], selected_buildings: list[str], me
             )
         st.dataframe(pd.DataFrame(dem_rows), use_container_width=True, hide_index=True)
         st.info(
-            "**1인가구 대학생(20~24세) vs 사회초년생(25~29세) 입지 차이**\n"
+            "**1인가구 대학생(20-24세) vs 사회초년생(25-29세) 입지 차이**\n"
             "- **20~24세 TOP 3**: 관악구(15,622), **성북구(11,805), 동대문구(11,457)** → 대학가 밀집\n"
             "- **25~29세 TOP 3**: 관악구(42,354), **강서구(17,968), 동작구(16,825)** → 업무지구 통근권 이동"
         )
