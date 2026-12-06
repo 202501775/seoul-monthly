@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 import streamlit as st
+import plotly.graph_objects as go
 
 from utils.charts import (
     build_building_type_chart,
@@ -282,8 +283,13 @@ def render_household_page(
         )
 
         d_col1, d_col2 = st.columns([1.15, 1.0])
-        with d_col1:
+      with d_col1:
             st.markdown(f'<div class="section-title">🎯 수요(가구 수) vs {short_label} 4분면 비교</div>', unsafe_allow_html=True)
+            show_ols = st.checkbox(
+                "단순 선형회귀 추세선(OLS) 표시",
+                value=True,
+                key=f"ols_{household_type}",
+            )
             fig_quad = build_demand_vs_price_scatter(
                 merged_df=merged_sp,
                 metric_col=metric_col,
@@ -294,7 +300,36 @@ def render_household_page(
                 highlight_gu=highlight_gu,
                 height=440,
             )
+
+            if show_ols and len(merged_sp) >= 2:
+                x_vals = merged_sp["가구수"].to_numpy(dtype=float)
+                y_vals = merged_sp[metric_col].to_numpy(dtype=float)
+                slope, intercept = np.polyfit(x_vals, y_vals, 1)
+                y_pred = slope * x_vals + intercept
+
+                ss_res = np.sum((y_vals - y_pred) ** 2)
+                ss_tot = np.sum((y_vals - np.mean(y_vals)) ** 2)
+                r2 = 1 - (ss_res / ss_tot) if ss_tot != 0 else 0.0
+
+                order = np.argsort(x_vals)
+                fig_quad.add_trace(
+                    go.Scatter(
+                        x=x_vals[order],
+                        y=y_pred[order],
+                        mode="lines",
+                        name=f"회귀 추세선 (R²={r2:.3f})",
+                        line=dict(color="#EF4444", dash="dash", width=2),
+                        hovertemplate=f"예측 {short_label}: %{{y:.1f}}{unit}<extra>OLS 추세선</extra>",
+                    )
+                )
+
             st.plotly_chart(fig_quad, use_container_width=True)
+
+            if show_ols and len(merged_sp) >= 2:
+                st.caption(
+                    f"📈 단순 선형회귀: **y = {slope * 10000:+.2f} × (가구수/만) + {intercept:.1f}**  |  "
+                    f"설명력 **R² = {r2:.3f}** (수요 단일 변수만으로 가격을 설명하기 어려워 4분면 유형과 함께 해석)"
+                )
 
         with d_col2:
             st.markdown(f'<div class="section-title">🗺️ {hh_display} · {age_short} 서울 수요 히트맵</div>', unsafe_allow_html=True)
