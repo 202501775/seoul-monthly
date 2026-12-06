@@ -225,3 +225,12 @@ def render_overview(selected_years: list[int], selected_buildings: list[str], me
                 )
         if summary_rows:
             st.dataframe(pd.DataFrame(summary_rows), use_container_width=True, hide_index=True)
+
+
+st.markdown("---")
+st.caption(
+    "⚠️ **데이터의 한계:** "
+    "① 2025년 월세 파일은 3월(8건) 및 9-12월이 누락된 부분 집계치이며, "
+    "② 실거래가에 거주 인원수가 없어 전용면적 구간을 대리 변수로 사용했습니다. "
+    "③ KOSIS 가구 수는 2025년 단일 시점의 일반가구(자가·전세 포함) 기준입니다."
+)
