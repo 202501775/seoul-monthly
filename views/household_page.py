@@ -283,7 +283,7 @@ def render_household_page(
         )
 
         d_col1, d_col2 = st.columns([1.15, 1.0])
-      with d_col1:
+        with d_col1:
             st.markdown(f'<div class="section-title">🎯 수요(가구 수) vs {short_label} 4분면 비교</div>', unsafe_allow_html=True)
             show_ols = st.checkbox(
                 "단순 선형회귀 추세선(OLS) 표시",
