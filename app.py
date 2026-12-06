@@ -5,6 +5,7 @@ from utils.styles import inject_custom_css
 from views.household_page import render_household_page
 from views.methodology import render_methodology
 from views.overview import render_overview
+from views.regression_page import render_regression_page
 
 st.set_page_config(
     page_title="서울 월세 가격 · 수요 비교 대시보드 (1~4인가구)",
@@ -21,6 +22,7 @@ PAGES = [
     "👥 2인가구 (33~50㎡)",
     "👨‍👩‍👦 3인가구 (50~75㎡)",
     "👨‍👩‍👧‍👦 4인가구 (4인이상 · 75㎡+)",
+    "📐 다중선형회귀",
     "📋 데이터 출처 및 기준",
 ]
 
@@ -99,5 +101,7 @@ elif page == PAGES[3]:
     render_household_page("3인가구", selected_years, selected_buildings, metric_label, stat_mode)
 elif page == PAGES[4]:
     render_household_page("4인가구", selected_years, selected_buildings, metric_label, stat_mode)
+elif page == "📐 다중선형회귀":
+    render_regression_page(selected_years, selected_buildings)
 else:
     render_methodology()
